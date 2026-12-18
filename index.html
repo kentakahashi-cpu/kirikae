@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>きりかえミッション！いちにちチャイム</title>
+<meta name="claude:search" content="あそび、おかたづけ、しゅくだい、かえりのしたくと、チャイムで次の行動に切り替えていくミニゲーム集。見通しのチップと残り時間バーを見ながら、すばやく行動を切り替える練習ができる小学生向けゲーム。">
+<style>
+:root{color-scheme:light;--ink:#40382c;--pk:#ff6b8b;--or:#ffb020;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{height:100%;margin:0}
+body{font-family:"Hiragino Maru Gothic ProN","Zen Maru Gothic","Yu Gothic",system-ui,sans-serif;background:linear-gradient(#e6f3ff,#fff1dc);color:var(--ink);touch-action:manipulation;overflow:hidden;-webkit-user-select:none;user-select:none}
+*{box-sizing:border-box}
+#app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);gap:6px;padding:6px 10px}
+header{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+h1{margin:0;font-size:clamp(15px,2.6vw,24px);flex:1 1 200px}
+.btn{min-height:56px;min-width:56px;border:0;border-radius:16px;background:#fff;color:var(--ink);font:inherit;font-weight:700;font-size:clamp(13px,1.9vw,17px);padding:0 14px;box-shadow:0 5px 0 #c9d6e0;cursor:pointer;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #c9d6e0}
+.btn.on{background:#4aa8ff;color:#fff;box-shadow:0 5px 0 #2a7fcc}
+.btn.go{background:var(--pk);color:#fff;box-shadow:0 5px 0 #c9456a}
+main{display:flex;flex-direction:column;gap:8px;min-height:0;max-width:800px;width:100%;margin:0 auto}
+.chips{display:flex;gap:4px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:700;font-size:clamp(11px,1.7vw,15px)}
+.chips span{background:#fff;border:3px solid #d8e6f2;border-radius:14px;padding:4px 8px}
+.chips .cur{background:var(--or);border-color:#e89a00;color:#fff}.chips .dn{opacity:.4}
+.rb{text-align:center;font-weight:800;font-size:clamp(16px,3.4vw,28px);background:#fff;border:4px solid #bfe3ff;border-radius:18px;padding:8px}
+.rb.w{background:#fff3b8;border-color:var(--or)}
+.bar{height:16px;border-radius:8px;background:#dfe9f2;overflow:hidden}.bar i{display:block;height:100%;width:100%;background:#4cc38a;transition:background .3s}
+.stage{flex:1;min-height:0;position:relative;background:#fffdf5;border:3px solid #e6dcb8;border-radius:24px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.ov{position:absolute;inset:0;background:#fffe;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:clamp(22px,5vw,38px);z-index:3;animation:pop .25s;padding:12px}
+@keyframes pop{from{transform:scale(.7)}}
+.bl{position:absolute;bottom:-70px;width:72px;height:72px;border:0;background:none;font-size:56px;cursor:pointer;animation:up linear forwards}
+@keyframes up{to{bottom:105%}}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:92%}
+.it{min-height:92px;border:3px solid #bfe3ff;border-radius:18px;background:#fff;font:inherit;font-weight:800;font-size:clamp(13px,2vw,18px);color:inherit;cursor:pointer;box-shadow:0 5px 0 #9fcff2;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.it i{font-style:normal;font-size:clamp(34px,7vw,56px)}.it:active{transform:translateY(4px);box-shadow:0 1px 0 #9fcff2}
+.it.ok{opacity:.3;pointer-events:none}.it.ng{animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.qz{display:flex;flex-direction:column;gap:12px;align-items:center;width:92%}.qz b{font-size:clamp(34px,8vw,64px)}
+.qz .row{display:flex;gap:10px;width:100%}.qz .it{flex:1}
+.pt{position:absolute;top:8px;right:12px;font-weight:800;font-size:18px}
+#md{position:fixed;inset:0;background:#0007;display:none;align-items:center;justify-content:center;z-index:5;padding:14px}
+#mc{background:#fffdf5;border:4px solid #e6dcb8;border-radius:24px;max-width:540px;width:100%;max-height:92%;overflow:auto;padding:16px;text-align:center;display:flex;flex-direction:column;gap:10px}
+#mc h2{margin:0}.big{font-size:56px}.star{font-size:44px;color:#ffb020}
+.exp{background:#e9fbe9;border:3px solid #9fdca8;border-radius:16px;padding:10px;text-align:left;font-weight:600;line-height:1.7}
+.acts{display:flex;gap:8px}.acts .btn{flex:1}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:9}
+.sc{text-align:center;font-weight:800;font-size:clamp(16px,3vw,24px)}
+.fl{position:absolute;font-weight:800;color:#e0436b;font-size:26px;pointer-events:none;animation:fl 1s forwards;z-index:4}
+@keyframes fl{to{transform:translateY(-60px);opacity:0}}
+.g4{grid-template-columns:repeat(4,1fr)}
+.rk{width:100%;border-collapse:collapse;text-align:left;font-weight:700}.rk td{padding:6px 8px;border-bottom:2px dashed #e6dcb8}
+input{font:inherit;font-size:20px;font-weight:700;border:3px solid #bfe3ff;border-radius:14px;padding:10px;min-height:56px;width:100%;-webkit-user-select:text;user-select:text}
+</style></head><body>
+<div id="app"><header>
+<h1>🔔 きりかえミッション！いちにちチャイム</h1>
+<button class="btn" id="l0" onclick="startGame(0)"></button>
+<button class="btn" id="l1" onclick="startGame(1)"></button>
+<button class="btn" id="l2" onclick="startGame(2)"></button>
+<button class="btn" onclick="rank()">🏆</button>
+<button class="btn" onclick="help()">❓</button>
+<button class="btn" id="sd" onclick="mute()">🔊</button>
+</header><main id="mn"></main></div>
+<div id="md"><div id="mc"></div></div><canvas id="cf"></canvas>
+<script>
+const S={play:{n:'あそび',e:'🎈',m:'ふうせんを いっぱい タップ！'},tidy:{n:'おかたづけ',e:'📦',m:'おもちゃを ぜんぶ タップして はこへ！'},hw:{n:'しゅくだい',e:'✏️',m:'こたえの ボタンを タップ！'},wash:{n:'てあらい',e:'🧼',m:'じゅんばんどおりに タップ！'},word:{n:'ことば',e:'📖',m:'えに あう ことばを えらぼう'},bag:{n:'かえりの したく',e:'🎒',m:'もちものを えらぼう'}};
+const LV=[
+{n:'🌱 かんたん',s:['play','tidy','wash','word','bag'],d:[10,15,14,15,15],m:1,tn:6,hn:3,wn:4,bn:3},
+{n:'🌿 ふつう',s:['play','tidy','hw','play','wash','word','bag'],d:[10,15,18,8,14,16,14],m:1.5,tn:6,hn:3,wn:4,bn:3},
+{n:'🌳 むずかしい',s:['play','tidy','hw','play','wash','word','tidy','hw','play','bag'],d:[8,9,12,6,9,10,8,10,5,9],m:2,tn:8,hn:4,wn:5,bn:4,lure:1,hide:1,hard:1}];
+const TOY=['🧸:くま','🚗:くるま','⚽:ボール','🎲:さいころ','🧩:パズル','🪀:ヨーヨー','🪁:たこ','🥁:たいこ'];
+const NEED=['🎒:ランドセル','🧴:すいとう','📒:れんらくちょう','👟:うわばき'],DEC=['🏀:バスケ','🎨:えのぐ','🪁:たこ','🎮:ゲーム'];
+const W4=['🚰:ぬらす','🧼:せっけん','🚿:すすぐ','🧻:ふく'],W5=['🚰:ぬらす','🧼:せっけん','👐:ごしごし','🚿:すすぐ','🧻:ふく'];
+const WE=['🐶:いぬ','🐱:ねこ','🐰:うさぎ','🐘:ぞう','🍎:りんご','🍌:バナナ','🚗:くるま','🌸:さくら','🐟:さかな','🏠:いえ','🌙:つき','🍙:おにぎり'],WH=['🐶:犬','🌙:月','🔥:火','💧:水','🌳:木','⛰️:山','🌸:花','🐟:魚','🌧️:雨','☀️:日','🚗:車','🏠:家'];
+const esc=t=>t.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let lv=0,si=0,done=0,total=0,slip=0,react=[],pops=0,iv,sp,tStart,tEnd,dur,first,fin,warned,snd=1,AC,cnt,hq,hi,score=0,seq,wo,wq,wi,saved=0;
+const $=s=>document.querySelector(s),sh=a=>a.slice().sort(()=>Math.random()-.5);
+function sv(){try{return JSON.parse(localStorage.ak)||{}}catch(e){return{}}}
+function put(o){try{localStorage.ak=JSON.stringify(o)}catch(e){}}
+function tone(f,t,d,ty,v){if(!snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),a=AC.createGain();o.type=ty||'sine';o.frequency.value=f;const s=AC.currentTime+t;a.gain.setValueAtTime(v||.2,s);a.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(a);a.connect(AC.destination);o.start(s);o.stop(s+d)}catch(e){}}
+const sOk=()=>{tone(700,0,.1,'triangle');tone(1000,.06,.1,'triangle')};
+const sNg=()=>tone(200,0,.25,'sawtooth',.1);
+const sPop=()=>tone(500+Math.random()*500,0,.08,'triangle',.15);
+const chime=()=>{tone(880,0,.5,'sine',.2);tone(660,.3,.6,'sine',.2);tone(880,.7,.6,'sine',.2)};
+const fan=()=>[523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,i*.14,.35,'triangle',.18));
+function mute(){snd=!snd;$('#sd').textContent=snd?'🔊':'🔇'}
+function clr(){clearInterval(iv);clearInterval(sp)}
+function head(){const d=sv();[0,1,2].forEach(i=>{const b=$('#l'+i);b.className='btn'+(i==lv?' on':'');b.textContent=LV[i].n+' ★'+(d[i]||0)})}
+function startGame(l){clr();closeM();lv=l;si=0;done=0;total=0;score=0;slip=0;react=[];pops=0;head();scene()}
+function scene(){clr();const k=LV[lv].s[si];
+$('#mn').innerHTML=`<div class="chips">${LV[lv].s.map((x,i)=>`<span class="${i==si?'cur':i<si?'dn':''}">${S[x].e}${LV[lv].s.length>6&&i!=si?'':' '+S[x].n}</span>`).join('→')}</div><div class="sc" id="sc">⭐ ${score} てん</div><div class="rb" id="bn">${S[k].m}</div><div class="bar"><i id="tb"></i></div><div class="stage" id="st"><div class="ov">${si?'🔔 チャイム！<br>つぎは「'+S[k].n+'」の じかん':'よーい… 「'+S[k].n+'」から スタート！'}</div></div>`;
+if(si)chime();setTimeout(()=>run(k),1500)}
+function run(k){const st=$('#st');if(!st)return;st.innerHTML='';dur=LV[lv].d[si];tStart=Date.now();tEnd=tStart+dur*1e3;first=0;fin=0;warned=0;
+if(k=='play'){st.innerHTML='<div class="pt">🎈 <span id="pp">0</span></div>';sp=setInterval(spawn,550)}
+if(k=='tidy'){const n=LV[lv].tn;total+=n;cnt=n;st.innerHTML=`<div class="grid${n>6?' g4':''}">`+sh(TOY).slice(0,n).map(t=>{const[e,m]=t.split(':');return`<button class="it" onclick="tidy(this)"><i>${e}</i>${m}</button>`}).join('')+'</div>'}
+if(k=='hw'){total+=LV[lv].hn;hi=0;mkhq();hw()}
+if(k=='bag'){const nd=NEED.slice(0,LV[lv].bn),dc=DEC.slice(0,LV[lv].bn),sid=si;total+=nd.length;cnt=nd.length;$('#bn').textContent='もちもの：'+nd.map(x=>x.replace(':',' ')).join('・');if(LV[lv].hide)setTimeout(()=>{const n=$('#bn');if(n&&sid==si&&!fin)n.textContent='🙈 リストが かくれたよ！ おぼえてるかな？'},2500);st.innerHTML=`<div class="grid${nd.length>3?' g4':''}">`+sh(nd.concat(dc)).map(t=>{const[e,n]=t.split(':');return`<button class="it" onclick="bag(this,${nd.includes(t)})"><i>${e}</i>${n}</button>`}).join('')+'</div>'}
+if(k=='wash'){wo=LV[lv].wn==5?W5:W4;total+=wo.length;seq=0;$('#bn').textContent=LV[lv].hard?'てあらいの じゅんばんを おもいだして！':'じゅんばん：'+wo.map(x=>x.split(':')[1]).join(' → ');st.innerHTML='<div class="grid'+(wo.length>4?' g4':'')+'">'+sh(wo.map((t,i)=>[t,i])).map(([t,i])=>{const[e,n]=t.split(':');return`<button class="it" onclick="wsh(this,${i})"><i>${e}</i>${n}</button>`}).join('')+'</div>'}
+if(k=='word'){total+=3;wi=0;wq=sh(LV[lv].hard?WH:WE).slice(0,3);word()}
+if(LV[lv].lure&&k!='play')sp=setInterval(()=>spawn(1),k=='tidy'?700:1100);
+iv=setInterval(tick,100)}
+function tick(){const l=(tEnd-Date.now())/1e3,b=$('#tb'),bn=$('#bn');if(!b)return clr();b.style.width=Math.max(0,l/dur*100)+'%';b.style.background=l<=2?'#ff5a5a':l<=4?'#ffb020':'#4cc38a';
+if(l<=4&&!warned){warned=1;bn.className='rb w';bn.textContent='⏳ もうすぐ チャイム！ キリを つけよう';tone(600,0,.12,'square',.08)}
+if(l<=0)endScene()}
+function pts(n,txt){const v=Math.round(n*LV[lv].m);score=Math.max(0,score+v);const e=$('#sc');if(e)e.textContent='⭐ '+score+' てん';const st=$('#st');if(st&&v){const f=document.createElement('div');f.className='fl';f.textContent=(v>0?'+':'')+v+(txt?' '+txt:'');f.style.left=(15+Math.random()*55)+'%';f.style.top='40%';st.appendChild(f);setTimeout(()=>f.remove(),1000)}}
+function mark(){if(!first){first=1;const t=(Date.now()-tStart)/1e3;react.push(t);const b=t<1?200:t<2?100:t<3?50:0;if(b)pts(b,'きりかえ！')}}
+function endScene(early){if(fin)return;fin=1;clr();if(LV[lv].s[si]!='play'&&!first)react.push(dur);
+const go=()=>{si++;si>=LV[lv].s.length?finish():scene()};
+if(early){pts(Math.max(0,Math.round((tEnd-Date.now())/1e3))*20,'はやい！');const s=$('#st');if(s)s.insertAdjacentHTML('beforeend','<div class="ov">✨ はやい！ もう できた！</div>');setTimeout(go,900)}else go()}
+function spawn(lure){const st=$('#st');if(!st)return;const b=document.createElement('button');b.className='bl';b.textContent='🎈';b.style.left=Math.random()*85+'%';b.style.animationDuration=(3+Math.random()*2)+'s';
+b.onclick=()=>{b.remove();if(lure){slip++;sNg();pts(-100);const n=$('#bn');if(n){n.textContent='まだ あそんでた！ いまは おかたづけ！';n.className='rb w'}}else{pops++;sPop();pts(10);const p=$('#pp');if(p)p.textContent=pops}};
+b.onanimationend=()=>b.remove();st.appendChild(b)}
+function tidy(b){mark();b.classList.add('ok');done++;pts(50);sOk();if(--cnt==0)endScene(1)}
+function mkhq(){hq=Array.from({length:LV[lv].hn},()=>{const h=LV[lv].hard;let a=1+Math.floor(Math.random()*(h?12:8)),b=1+Math.floor(Math.random()*(h?9:8)),o=h?['+','−','×'][Math.floor(Math.random()*3)]:'+';if(o=='−'&&b>a)[a,b]=[b,a];if(o=='×'){a=2+Math.floor(Math.random()*8);b=2+Math.floor(Math.random()*8)}return{a,b,o,r:o=='+'?a+b:o=='−'?a-b:a*b}})}
+function hw(){const q=hq[hi],ans=q.r;let o=[ans];while(o.length<3){const w=ans+Math.floor(Math.random()*7)-3;if(w>=0&&!o.includes(w))o.push(w)}o=sh(o);
+$('#st').innerHTML=`<div class="qz"><b>${q.a} ${q.o=='+'?'＋':q.o} ${q.b} ＝ ？</b><div class="row">${o.map(x=>`<button class="it" onclick="hans(this,${x==ans})"><i style="font-size:34px">${x}</i></button>`).join('')}</div></div>`}
+function nj(b){b.classList.add('ng');setTimeout(()=>b.classList.remove('ng'),300)}
+function hans(b,ok){mark();if(ok){done++;pts(100);sOk();if(++hi>=hq.length)endScene(1);else hw()}else{pts(-30);sNg();nj(b)}}
+function wsh(b,i){mark();if(i==seq){b.classList.add('ok');done++;pts(60);sOk();if(++seq>=wo.length)endScene(1)}else{pts(-30);sNg();nj(b)}}
+function word(){const q=wq[wi],set=LV[lv].hard?WH:WE;let o=[q];while(o.length<3){const t=set[Math.floor(Math.random()*set.length)];if(!o.includes(t))o.push(t)}o=sh(o);
+$('#st').innerHTML=`<div class="qz"><b style="font-size:clamp(60px,16vmin,120px)">${q.split(':')[0]}</b><div class="row">${o.map(t=>`<button class="it" onclick="wans(this,${t==q})"><i style="font-size:30px">${t.split(':')[1]}</i></button>`).join('')}</div></div>`}
+function wans(b,ok){mark();if(ok){done++;pts(80);sOk();if(++wi>=3)endScene(1);else word()}else{pts(-30);sNg();nj(b)}}
+function bag(b,ok){mark();if(ok){b.classList.add('ok');done++;pts(100);sOk();if(--cnt==0)endScene(1)}else{pts(-30);sNg();nj(b);const n=$('#bn');if(n&&!LV[lv].hide)n.textContent='それは いらないよ。もちものの リストを みてね'}}
+function finish(){clr();const d0=Math.max(0,done-slip),rate=total?d0/total:0,avg=react.length?react.reduce((a,b)=>a+b,0)/react.length:0,st=rate>=.9&&avg<=2.5?3:rate>=.7?2:1,d=sv();d.best=d.best||{};const nb=score>(d.best[lv]||0);d.best[lv]=Math.max(score,d.best[lv]||0);d[lv]=Math.max(d[lv]||0,st);put(d);head();saved=0;if(st>1||nb){fan();confetti()}
+show(`<div class="big">${st==3?'🏆':st==2?'🎉':'💪'}</div><h2>${['きりかえ れんしゅうちゅう','きりかえ じょうず','きりかえ 名人'][st-1]}！</h2><div class="star">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div><b style="font-size:28px">⭐ ${score} てん</b>${nb?'<div>🎉 ハイスコア こうしん！</div>':`<div>ハイスコア：${d.best[lv]}てん</div>`}<div>できた ${d0} / ${total}　きりかえの はやさ ${avg.toFixed(1)}びょう</div>${slip?`<div>🎈 おかたづけ中に あそんじゃった：${slip}かい</div>`:''}<input id="nm" placeholder="なまえを いれてね" maxlength="10" value="${esc(d.name||'')}"><div class="acts"><button class="btn go" onclick="saveS()">🏆 ランキングに きろく</button></div><div class="exp">💡 こうどうの きりかえの コツ<br>① つぎの よていを さきに みて（みとおし）<br>② 「あと 1かい」と きめて キリを つける<br>③ チャイムが なったら、すぐ 1つめを やってみる</div><div class="acts"><button class="btn" onclick="startGame(lv)">もういちど</button>${lv<2?'<button class="btn go" onclick="startGame(lv+1)">つぎの レベルへ ▶</button>':''}</div>`)}
+function saveS(){if(saved)return rank(lv);saved=1;const n=($('#nm').value||'').trim()||'ななし',d=sv();d.name=n;d.lb=d.lb||{};const a=d.lb[lv]=d.lb[lv]||[];a.push({n,s:score});a.sort((x,y)=>y.s-x.s);d.lb[lv]=a.slice(0,10);put(d);rank(lv)}
+function rank(l){clr();if(l===undefined)l=lv;const L=(sv().lb||{})[l]||[];show(`<h2>🏆 ハイスコア</h2><div class="acts">${[0,1,2].map(i=>`<button class="btn${i==l?' on':''}" onclick="rank(${i})">${LV[i].n.split(' ')[1]}</button>`).join('')}</div><table class="rk">${L.length?L.map((x,i)=>`<tr><td>${['🥇','🥈','🥉'][i]||(i+1)+'.'}</td><td>${esc(x.n)}</td><td>${x.s} てん</td></tr>`).join(''):'<tr><td>まだ きろくが ないよ</td></tr>'}</table><div style="font-size:12px">※この ブラウザの なかだけの ランキングです</div><button class="btn go" onclick="startGame(lv)">あそぶ！</button>`)}
+function show(h){$('#mc').innerHTML=h;$('#md').style.display='flex'}
+function closeM(){$('#md').style.display='none'}
+function help(){clr();show(`<div class="big">🔔</div><h2>あそびかた</h2><div class="exp">1. うえの ならびは きょうの よてい。いま どこかが わかるよ。<br>2. バーが へって いくよ。きいろに なったら 「もうすぐ チャイム」の ごうず！<br>3. 🔔 チャイムが なったら、すぐ つぎの ことに きりかえよう。<br>🎈 あそび：ふうせんを タップ<br>📦 おかたづけ：おもちゃを ぜんぶ タップ<br>✏️ しゅくだい：たしざん<br>🧼 てあらい：じゅんばんに タップ<br>📖 ことば：えに あう ことばを えらぶ<br>🎒 かえりの したく：もちものを えらぶ<br>⭐ はやく きりかえるほど ボーナス！ ハイスコアを めざそう！</div><button class="btn go" onclick="try{var d=sv();d.seen=1;put(d)}catch(e){};startGame(lv)">はじめる！</button>`)}
+function confetti(){const c=$('#cf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const P=Array.from({length:140},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height/2,v:2+Math.random()*4,w:6+Math.random()*8,r:Math.random()*6,c:`hsl(${Math.random()*360},90%,60%)`,d:Math.random()*2-1}));let f=0;
+(function a(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.y+=p.v;p.x+=p.d*2;p.r+=.1;x.fillStyle=p.c;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillRect(-p.w/2,-p.w/4,p.w,p.w/2);x.restore()});if(++f<220)requestAnimationFrame(a);else x.clearRect(0,0,c.width,c.height)})()}
+head();if(sv().seen)startGame(0);else help();
+</script></body></html>
